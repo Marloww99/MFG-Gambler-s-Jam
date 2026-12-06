@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://bhchdp8pbv2fp"]
 
 [ext_resource type="Script" uid="uid://bvnqu06h806xo" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://btbf5p1jmeqg4" path="res://ScreenSize.gd" id="2_onrkg"]
+[ext_resource type="Script" uid="uid://dgolayd78823i" path="res://weapon_camera.gd" id="3_i3pqv"]
+[ext_resource type="PackedScene" uid="uid://cm62ul0dyjtuj" path="res://pistol.tscn" id="4_hqtel"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_g6psu"]
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_onrkg"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f3sb7"]
 
@@ -10,7 +13,7 @@
 script = ExtResource("1_4flbx")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=230659446]
-mesh = SubResource("CapsuleMesh_g6psu")
+mesh = SubResource("CapsuleMesh_onrkg")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=764749643]
 shape = SubResource("CapsuleShape3D_f3sb7")
@@ -19,4 +22,27 @@ debug_color = Color(0.7416961, 0, 0.14935207, 0.41960785)
 [node name="Head" type="Node3D" parent="." unique_id=1451671480]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70770216, 0)
 
-[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1008925677]
+[node name="MAIN_CAMERA" type="Camera3D" parent="Head" unique_id=1008925677]
+cull_mask = 1048573
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Head" unique_id=1023212301]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewport" type="SubViewport" parent="Head/SubViewportContainer" unique_id=1909268408]
+transparent_bg = true
+handle_input_locally = false
+render_target_update_mode = 4
+script = ExtResource("2_onrkg")
+
+[node name="WEAPON_CAMERA" type="Camera3D" parent="Head/SubViewportContainer/SubViewport" unique_id=1395039858 node_paths=PackedStringArray("MAIN_CAMERA")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72980297, 0)
+cull_mask = 1048574
+script = ExtResource("3_i3pqv")
+MAIN_CAMERA = NodePath("../../../MAIN_CAMERA")
+
+[node name="Pistol" parent="Head/SubViewportContainer/SubViewport/WEAPON_CAMERA" unique_id=1460040309 instance=ExtResource("4_hqtel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7960362, -1.1510952, -2.027404)

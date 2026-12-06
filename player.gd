@@ -16,7 +16,7 @@ var t_bob = 0.0
 const FOV_CHANGE = 3
 
 @onready var head = $Head
-@onready var camera = $Head/Camera3D
+@onready var camera = $Head/MAIN_CAMERA
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)

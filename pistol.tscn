@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cm62ul0dyjtuj"]
+
+[ext_resource type="Texture2D" uid="uid://cgq6e51f8jeqc" path="res://WK_HandGun.png" id="1_08c3m"]
+
+[node name="Pistol" type="Node3D" unique_id=1460040309]
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1430809248]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+layers = 2
+texture = ExtResource("1_08c3m")
