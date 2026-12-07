@@ -18,8 +18,18 @@ const FOV_CHANGE = 3
 @onready var head = $Head
 @onready var camera = $Head/MAIN_CAMERA
 
+#gun
+@onready var crosshair = $UI/Crosshair
+
+
+
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	
+	#subtract by half the size of the crosshair
+	crosshair.position.x = get_viewport().size.x / 2 - 64
+	crosshair.position.y = get_viewport().size.y / 2 - 64
+	crosshair.pivot_offset = crosshair.size / 2
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -35,7 +45,8 @@ func _physics_process(delta: float) -> void:
 		speed = SPRINT_SPEED
 	else:
 		speed = WALK_SPEED
-
+		
+	
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var input_dir := Input.get_vector("left", "right", "foward", "backward")
@@ -48,8 +59,8 @@ func _physics_process(delta: float) -> void:
 			velocity.x = lerp(velocity.x, direction.x * speed, delta * 7.0)
 		velocity.z = lerp(velocity.z, direction.z * speed, delta * 7.0)
 	else:
-		velocity.x = lerp(velocity.x, direction.x * speed, delta * 6.0)
-		velocity.z = lerp(velocity.z, direction.z * speed, delta * 6.0)
+		velocity.x = lerp(velocity.x, direction.x * speed, delta * 4)
+		velocity.z = lerp(velocity.z, direction.z * speed, delta * 4)
 
 	# FOV 
 	var velocity_clamped = clamp(velocity.length(), 0.5, SPRINT_SPEED * 2)
@@ -75,4 +86,4 @@ func _unhandled_input(event):
 	if event is InputEventMouseMotion:
 		head.rotate_y(-event.relative.x * SENSITIVITY)
 		camera.rotate_x(-event.relative.y * SENSITIVITY)
-		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-40), deg_to_rad(60))
+		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-90), deg_to_rad(90))
