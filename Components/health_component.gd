@@ -44,5 +44,9 @@ func _handle_death() -> void:
 	
 	is_alive = false
 	current_health = 0.0
+	
+	print(died.get_connections())
 	died.emit()
+	
+	
 	print(get_parent().name, " died")

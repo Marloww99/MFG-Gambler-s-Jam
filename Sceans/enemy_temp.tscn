@@ -3,26 +3,25 @@
 [ext_resource type="Script" uid="uid://bf5fsruahabpb" path="res://Scripts/Desc_Box.gd" id="1_gh00s"]
 [ext_resource type="Script" uid="uid://xwmrbhbg45k6" path="res://Components/health_component.gd" id="2_6deib"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_aca5x"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w8jvi"]
+albedo_color = Color(0.7983766, 0, 0.40055475, 1)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_g6psu"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_g6psu"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aca5x"]
-albedo_color = Color(0.8502866, 0.195793, 0.31958216, 1)
-
-[node name="Enemy Temp" type="StaticBody3D" unique_id=783938658]
+[node name="StaticBody3D" type="StaticBody3D" unique_id=1019082524]
 script = ExtResource("1_gh00s")
 
-[node name="HealthComponent" type="Node" parent="." unique_id=984813249]
-script = ExtResource("2_6deib")
-max_health = 50.0
-metadata/_custom_type_script = "uid://xwmrbhbg45k6"
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2033134962]
+mesh = SubResource("BoxMesh_aca5x")
+surface_material_override/0 = SubResource("StandardMaterial3D_w8jvi")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1356181854]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1760690030]
 shape = SubResource("BoxShape3D_g6psu")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=462439591]
-mesh = SubResource("BoxMesh_g6psu")
-surface_material_override/0 = SubResource("StandardMaterial3D_aca5x")
+[node name="HealthComponent" type="Node" parent="." unique_id=992841324]
+script = ExtResource("2_6deib")
+metadata/_custom_type_script = "uid://xwmrbhbg45k6"
 
 [connection signal="died" from="HealthComponent" to="." method="_on_health_component_died"]

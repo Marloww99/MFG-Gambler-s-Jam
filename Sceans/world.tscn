@@ -63,6 +63,17 @@ use_collision = true
 [node name="Player" parent="." unique_id=2139118314 instance=ExtResource("1_f3sb7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7586384, 0.99915886, -1.2458658)
 
-[node name="Enemy Temp" parent="." unique_id=783938658 instance=ExtResource("2_fj7yv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.339017, 10.675301)
-script = null
+[node name="StaticBody3D" parent="." unique_id=1019082524 instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.13682, 0.49915767, 11.423204)
+
+[node name="StaticBody3D2" parent="." unique_id=362027935 instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32103443, 3.7996297, 8.235508)
+
+[node name="StaticBody3D3" parent="." unique_id=1140564492 instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.801938, 3.7996297, 8.235508)
+
+[node name="StaticBody3D4" parent="." unique_id=2057902169 instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.891791, 3.79963, 6.1774616)
+
+[node name="StaticBody3D5" parent="." unique_id=818087167 instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5086603, 3.79963, 13.685729)
