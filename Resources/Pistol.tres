@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://t02va2tyytnt"]
+
+[ext_resource type="Script" uid="uid://b1isncbssqwt3" path="res://GunScripts/Weapon.gd" id="1_f87hg"]
+[ext_resource type="PackedScene" uid="uid://cm62ul0dyjtuj" path="res://Sceans/pistol.tscn" id="2_w6wlh"]
+
+[resource]
+script = ExtResource("1_f87hg")
+weapon_model = ExtResource("2_w6wlh")
+weapon_position = Vector3(0.6, -0.5, -1)

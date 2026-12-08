@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cswgejnwb3mmn"]
+
+[ext_resource type="Script" uid="uid://bf5fsruahabpb" path="res://Scripts/Desc_Box.gd" id="1_gh00s"]
+[ext_resource type="Script" uid="uid://xwmrbhbg45k6" path="res://Components/health_component.gd" id="2_6deib"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g6psu"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_g6psu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aca5x"]
+albedo_color = Color(0.8502866, 0.195793, 0.31958216, 1)
+
+[node name="Enemy Temp" type="StaticBody3D" unique_id=783938658]
+script = ExtResource("1_gh00s")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=984813249]
+script = ExtResource("2_6deib")
+max_health = 50.0
+metadata/_custom_type_script = "uid://xwmrbhbg45k6"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1356181854]
+shape = SubResource("BoxShape3D_g6psu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=462439591]
+mesh = SubResource("BoxMesh_g6psu")
+surface_material_override/0 = SubResource("StandardMaterial3D_aca5x")
+
+[connection signal="died" from="HealthComponent" to="." method="_on_health_component_died"]

@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://bhchdp8pbv2fp"]
+
+[ext_resource type="Script" uid="uid://bvnqu06h806xo" path="res://Scripts/player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://btbf5p1jmeqg4" path="res://Scripts/ScreenSize.gd" id="2_onrkg"]
+[ext_resource type="Script" uid="uid://dgolayd78823i" path="res://GunScripts/weapon_camera.gd" id="3_h6xi1"]
+[ext_resource type="Script" uid="uid://dw1slans6hd2p" path="res://GunScripts/weapon_controller.gd" id="5_6yuko"]
+[ext_resource type="Texture2D" uid="uid://bsmvx301w73py" path="res://crosshair-020.png" id="5_sweqy"]
+[ext_resource type="Resource" uid="uid://t02va2tyytnt" path="res://Resources/Pistol.tres" id="6_auoys"]
+[ext_resource type="Script" uid="uid://couw105c3bde4" path="res://addons/godot_state_charts/state_chart.gd" id="7_6yuko"]
+[ext_resource type="Script" uid="uid://jk2jm1g6q853" path="res://addons/godot_state_charts/compound_state.gd" id="8_aabex"]
+[ext_resource type="Script" uid="uid://cytafq8i1y8qm" path="res://addons/godot_state_charts/atomic_state.gd" id="9_chb8x"]
+[ext_resource type="Script" uid="uid://cf1nsco3w0mf6" path="res://addons/godot_state_charts/transition.gd" id="10_i8fuu"]
+[ext_resource type="Script" uid="uid://ckwifnu3x64p1" path="res://GunScripts/WeaponStateMachine.gd" id="11_wavuw"]
+[ext_resource type="Script" uid="uid://bu14wdru505jr" path="res://States/Weapon_Idle_State.gd" id="12_sb0ak"]
+[ext_resource type="Script" uid="uid://dnd1abfief4fc" path="res://States/Weapon_Firing_State.gd" id="13_4wruf"]
+[ext_resource type="Script" uid="uid://by67lbotmbc8i" path="res://States/Weapon_Empty_State.gd" id="14_panq5"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_onrkg"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f3sb7"]
+
+[node name="Player" type="CharacterBody3D" unique_id=2139118314]
+script = ExtResource("1_4flbx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=230659446]
+mesh = SubResource("CapsuleMesh_onrkg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=764749643]
+shape = SubResource("CapsuleShape3D_f3sb7")
+debug_color = Color(0.7416961, 0, 0.14935207, 0.41960785)
+
+[node name="Head" type="Node3D" parent="." unique_id=1451671480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70770216, 0)
+
+[node name="MAIN_CAMERA" type="Camera3D" parent="Head" unique_id=1008925677]
+cull_mask = 1048573
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Head" unique_id=1023212301]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewport" type="SubViewport" parent="Head/SubViewportContainer" unique_id=1909268408]
+transparent_bg = true
+handle_input_locally = false
+render_target_update_mode = 4
+script = ExtResource("2_onrkg")
+
+[node name="WEAPON_CAMERA" type="Camera3D" parent="Head/SubViewportContainer/SubViewport" unique_id=1395039858 node_paths=PackedStringArray("MAIN_CAMERA")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72980297, 0)
+cull_mask = 1048574
+script = ExtResource("3_h6xi1")
+MAIN_CAMERA = NodePath("../../../MAIN_CAMERA")
+
+[node name="RayCast3D" type="RayCast3D" parent="Head" unique_id=1108110622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+target_position = Vector3(0, -1, -100)
+collision_mask = 2
+collide_with_areas = true
+
+[node name="UI" type="Control" parent="." unique_id=844618481]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+offset_transform_enabled = true
+offset_transform_visual_only = false
+mouse_filter = 2
+
+[node name="Crosshair" type="TextureRect" parent="UI" unique_id=740439672]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+scale = Vector2(0.28116828, 0.28070456)
+offset_transform_enabled = true
+offset_transform_visual_only = false
+mouse_behavior_recursive = 1
+texture = ExtResource("5_sweqy")
+
+[node name="WeaponController" type="Node" parent="." unique_id=187352952 node_paths=PackedStringArray("camera", "weapon_model_parent", "weapon_state_chart")]
+script = ExtResource("5_6yuko")
+camera = NodePath("../Head/MAIN_CAMERA")
+current_weapon = ExtResource("6_auoys")
+weapon_model_parent = NodePath("../Head/SubViewportContainer/SubViewport/WEAPON_CAMERA")
+weapon_state_chart = NodePath("../WeaponStateChart")
+metadata/_custom_type_script = "uid://dw1slans6hd2p"
+
+[node name="WeaponStateChart" type="Node" parent="." unique_id=1825838458]
+script = ExtResource("7_6yuko")
+metadata/_custom_type_script = "uid://couw105c3bde4"
+
+[node name="Root" type="Node" parent="WeaponStateChart" unique_id=882114068]
+script = ExtResource("8_aabex")
+initial_state = NodePath("IdleState")
+
+[node name="IdleState" type="Node" parent="WeaponStateChart/Root" unique_id=1939316053]
+script = ExtResource("9_chb8x")
+
+[node name="FiringState" type="Node" parent="WeaponStateChart/Root" unique_id=1808763674]
+script = ExtResource("9_chb8x")
+
+[node name="EmptyState" type="Node" parent="WeaponStateChart/Root" unique_id=1091907825]
+script = ExtResource("9_chb8x")
+
+[node name="OnIdle" type="Node" parent="WeaponStateChart/Root" unique_id=934068740]
+script = ExtResource("10_i8fuu")
+to = NodePath("../IdleState")
+event = &"onIdle"
+delay_in_seconds = "0.0"
+
+[node name="OnFire" type="Node" parent="WeaponStateChart/Root" unique_id=86500642]
+script = ExtResource("10_i8fuu")
+to = NodePath("../FiringState")
+event = &"onFiring"
+delay_in_seconds = "0.0"
+
+[node name="OnEmpty" type="Node" parent="WeaponStateChart/Root" unique_id=1500784524]
+script = ExtResource("10_i8fuu")
+to = NodePath("../EmptyState")
+event = &"onEmpty"
+delay_in_seconds = "0.0"
+
+[node name="WeaponStateMachine" type="Node" parent="." unique_id=1537732444 node_paths=PackedStringArray("weapon_controller")]
+unique_name_in_owner = true
+script = ExtResource("11_wavuw")
+weapon_controller = NodePath("../WeaponController")
+metadata/_custom_type_script = "uid://ckwifnu3x64p1"
+
+[node name="IdleState" type="Node" parent="WeaponStateMachine" unique_id=650672360]
+script = ExtResource("12_sb0ak")
+
+[node name="FiringState" type="Node" parent="WeaponStateMachine" unique_id=1226108981]
+script = ExtResource("13_4wruf")
+
+[node name="EmptyState" type="Node" parent="WeaponStateMachine" unique_id=1519419057]
+script = ExtResource("14_panq5")
+
+[connection signal="state_processing" from="WeaponStateChart/Root/IdleState" to="WeaponStateMachine/IdleState" method="_on_idle_state_processing"]
+[connection signal="state_entered" from="WeaponStateChart/Root/FiringState" to="WeaponStateMachine/FiringState" method="_on_firing_state_entered"]
+[connection signal="state_physics_processing" from="WeaponStateChart/Root/FiringState" to="WeaponStateMachine/FiringState" method="_on_firing_state_physics_processing"]
+[connection signal="state_entered" from="WeaponStateChart/Root/EmptyState" to="WeaponStateMachine/EmptyState" method="_on_empty_state_entered"]
+[connection signal="state_processing" from="WeaponStateChart/Root/EmptyState" to="WeaponStateMachine/EmptyState" method="_on_empty_state_processing"]
