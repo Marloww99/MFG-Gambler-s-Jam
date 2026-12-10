@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dip50qrrfpddk"]
+
+[ext_resource type="PackedScene" uid="uid://bhchdp8pbv2fp" path="res://Sceans/player.tscn" id="1_f3sb7"]
+[ext_resource type="PackedScene" uid="uid://dfrh7bsuryf85" path="res://simple_enemy.tscn" id="3_2gq41"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_g6psu"]
+vertices = PackedVector3Array(-19.428118, 0.97915816, -19.580833, -19.428118, 0.97915816, 19.419167, 19.571882, 0.97915816, 19.419167, 19.571882, 0.97915816, -19.580833)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+geometry_source_geometry_mode = 1
+geometry_source_group_name = &"geometry"
+cell_height = 0.5
+agent_height = 1.0
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f3sb7"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_fj7yv"]
+sky_material = SubResource("ProceduralSkyMaterial_f3sb7")
+
+[sub_resource type="Environment" id="Environment_tlwt5"]
+background_mode = 2
+sky = SubResource("Sky_fj7yv")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f3sb7"]
+albedo_color = Color(0.050980393, 1, 1, 1)
+
+[node name="World" type="Node3D" unique_id=331759366]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1165831318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0526309, 0, 0.087236404)
+navigation_mesh = SubResource("NavigationMesh_g6psu")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1794432979]
+environment = SubResource("Environment_tlwt5")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1813492487]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 15.453195, 0)
+shadow_enabled = true
+
+[node name="Player" parent="." unique_id=2139118314 instance=ExtResource("1_f3sb7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7586384, 0.99915886, -1.2458658)
+
+[node name="SimpleEnemy" parent="." unique_id=973376086 instance=ExtResource("3_2gq41")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.819746, 1.5645244, -0.4277954)
+
+[node name="Node3D" type="Node3D" parent="." unique_id=504706670 groups=["geometry"]]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node3D" unique_id=293461875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.019251823, -0.0108418465, 0.0064020157)
+use_collision = true
+size = Vector3(40, 0.02, 40)
+material = SubResource("StandardMaterial3D_f3sb7")

@@ -19,7 +19,8 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f3sb7"]
 
-[node name="Player" type="CharacterBody3D" unique_id=2139118314]
+[node name="Player" type="CharacterBody3D" unique_id=2139118314 groups=["player"]]
+collision_mask = 3
 script = ExtResource("1_4flbx")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=230659446]
@@ -53,12 +54,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72980297, 0)
 cull_mask = 1048574
 script = ExtResource("3_h6xi1")
 MAIN_CAMERA = NodePath("../../../MAIN_CAMERA")
-
-[node name="RayCast3D" type="RayCast3D" parent="Head" unique_id=1108110622]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
-target_position = Vector3(0, -1, -100)
-collision_mask = 2
-collide_with_areas = true
 
 [node name="UI" type="Control" parent="." unique_id=844618481]
 layout_mode = 3

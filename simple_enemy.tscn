@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://dfrh7bsuryf85"]
+
+[ext_resource type="Script" uid="uid://bt5kmucn1sspe" path="res://Ememies/simple_enemy.gd" id="1_1w3ux"]
+[ext_resource type="Script" uid="uid://xwmrbhbg45k6" path="res://Components/health_component.gd" id="2_kr6ur"]
+[ext_resource type="Script" uid="uid://couw105c3bde4" path="res://addons/godot_state_charts/state_chart.gd" id="3_m8kqq"]
+[ext_resource type="Script" uid="uid://jk2jm1g6q853" path="res://addons/godot_state_charts/compound_state.gd" id="4_h2omv"]
+[ext_resource type="Script" uid="uid://cytafq8i1y8qm" path="res://addons/godot_state_charts/atomic_state.gd" id="5_2g55v"]
+[ext_resource type="Script" uid="uid://cf1nsco3w0mf6" path="res://addons/godot_state_charts/transition.gd" id="6_pyo02"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aca5x"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_g6psu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w8jvi"]
+albedo_color = Color(0.51639944, 0.2037215, 0.80741817, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_aca5x"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w8jvi"]
+radius = 0.02758789
+height = 0.05517578
+
+[sub_resource type="Animation" id="Animation_1w3ux"]
+resource_name = "Cube_Spin"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HitBox:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 1.5707964, 0), Vector3(0, 3.1415927, 0), Vector3(0, 4.712389, 0), Vector3(0, 6.2831855, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HitBox:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(2, -2, 0.5),
+"update": 0,
+"values": [Vector3(0, 1.5, 0), Vector3(0, 1.25, 0), Vector3(0, 1.5, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_kr6ur"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HitBox:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HitBox:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.5, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m8kqq"]
+_data = {
+&"Cube_Spin": SubResource("Animation_1w3ux"),
+&"RESET": SubResource("Animation_kr6ur")
+}
+
+[node name="SimpleEnemy" type="CharacterBody3D" unique_id=973376086]
+collision_layer = 5
+script = ExtResource("1_1w3ux")
+follow_speed = 6.0
+
+[node name="HitBox" type="CollisionShape3D" parent="." unique_id=448958115]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_aca5x")
+debug_color = Color(0.82299846, 0.037745673, 0.29068977, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="HitBox" unique_id=1287666408]
+transform = Transform3D(0.7692308, 0, 0, 0, 0.7692308, 0, 0, 0, 0.7692308, 0, 0, 0)
+mesh = SubResource("BoxMesh_g6psu")
+surface_material_override/0 = SubResource("StandardMaterial3D_w8jvi")
+
+[node name="DectionArea" type="Area3D" parent="HitBox" unique_id=1771015628]
+transform = Transform3D(0.7692308, 0, 0, 0, 0.7692308, 0, 0, 0, 0.7692308, 0, -1.1538461, 0)
+collision_mask = 3
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBox/DectionArea" unique_id=382300142]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 1.5, 0)
+shape = SubResource("SphereShape3D_aca5x")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=512722614]
+target_desired_distance = 1.1
+avoidance_enabled = true
+radius = 3.0
+debug_enabled = true
+debug_path_custom_point_size = 20.0
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1708867668]
+script = ExtResource("2_kr6ur")
+max_health = 50.0
+metadata/_custom_type_script = "uid://xwmrbhbg45k6"
+
+[node name="StateChart" type="Node" parent="." unique_id=1020387522]
+script = ExtResource("3_m8kqq")
+metadata/_custom_type_script = "uid://couw105c3bde4"
+
+[node name="Root" type="Node" parent="StateChart" unique_id=1492292229]
+script = ExtResource("4_h2omv")
+initial_state = NodePath("IdleState")
+
+[node name="IdleState" type="Node" parent="StateChart/Root" unique_id=552764848]
+script = ExtResource("5_2g55v")
+
+[node name="FollowState" type="Node" parent="StateChart/Root" unique_id=1206702778]
+script = ExtResource("5_2g55v")
+
+[node name="ToIdle" type="Node" parent="StateChart/Root" unique_id=555379455]
+script = ExtResource("6_pyo02")
+to = NodePath("../IdleState")
+event = &"toidle"
+delay_in_seconds = "0.0"
+
+[node name="ToFollow" type="Node" parent="StateChart/Root" unique_id=956851073]
+script = ExtResource("6_pyo02")
+to = NodePath("../FollowState")
+event = &"tofollow"
+delay_in_seconds = "0.0"
+
+[node name="CollsionBox" type="CollisionShape3D" parent="." unique_id=999191563]
+shape = SubResource("CapsuleShape3D_w8jvi")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1510739523]
+libraries/ = SubResource("AnimationLibrary_m8kqq")
+
+[connection signal="body_entered" from="HitBox/DectionArea" to="." method="_on_dection_area_body_entered"]
+[connection signal="state_physics_processing" from="StateChart/Root/FollowState" to="." method="_on_follow_state_state_physics_processing"]

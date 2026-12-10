@@ -13,6 +13,9 @@ func _ready() -> void:
 		spawn_weapon_model()
 		current_ammo = current_weapon.max_ammo
 
+func reload() -> void:
+	current_ammo = current_ammo + 12
+
 func spawn_weapon_model():
 	if current_weapon_model:
 		current_weapon_model.queue_free()
@@ -47,6 +50,7 @@ func _preform_hitscan() -> void:
 	var to = from + forward * current_weapon.range
 	
 	var query = PhysicsRayQueryParameters3D.create(from, to)
+	query.collision_mask = 3
 	var result = space_state.intersect_ray(query)
 	
 	if result:
